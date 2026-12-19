@@ -2,7 +2,8 @@
 
 **ECO346 Data Visualization Techniques for Economists, Assignment 4 (Fall 2026)**
 COMSATS University Islamabad, Lahore Campus | BS Economics with Data Science, Section B
-Student: Meerab Babar | Registration number: FA24-BED-108 | Instructor: Dr. Rafi Amir-ud-Din
+
+Name: Meerab Babar | Registration number: FA24-BED-108 | Instructor: Dr. Rafi Amir-ud-Din
 
 ---
 
