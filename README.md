@@ -115,7 +115,7 @@ Code: [`code/q1_district_shares.py`](code/q1_district_shares.py)
 
 **What goes wrong and why:**
 
-> **[WRITE IN YOUR OWN WORDS]**
+Forty-three of the 126 districts, about a third, have a share of exactly zero. Quantile classes should hold about 25 districts each, but tied zeros cannot be split across classes. They all land in class 1, so the first break is 0.000. Class 1 then holds 43 districts and class 2 only 8. The legend looks balanced, but the classes are not.
 > <!-- Prompts: How many districts have a share of exactly zero? How many should each quantile class hold? What happens to class 1 and class 2 when many values are tied at zero? What does the first break value tell you? -->
 
 ### 2.2 Two classifications, side by side
@@ -133,7 +133,7 @@ My own classification puts exactly-zero districts in their own class and splits 
 
 ### 2.3 Defence of my classification (max 80 words)
 
-> **[WRITE IN YOUR OWN WORDS]**
+>Giving exactly-zero districts their own class lets readers separate districts with no reported remittances from those with a small positive share. Fisher–Jenks puts 71 districts, including all 43 zeros, into one class from 0 to 2.7 percent, which hides that difference. The cost is that my breaks at 2, 5 and 12 are rounded by hand, so they are less statistically optimal than Fisher–Jenks.
 > <!-- Prompts: What does zero as its own class let a reader see? What does Fisher-Jenks class 1 (0 to 2.7%, 71 districts) lump together? What do you give up by choosing breaks by hand? -->
 
 Code: [`code/q2_classification_maps.py`](code/q2_classification_maps.py)
@@ -159,7 +159,7 @@ Code: [`code/q2_classification_maps.py`](code/q2_classification_maps.py)
 
 ### 3.3 What the province map hides (max 80 words)
 
-> **[WRITE IN YOUR OWN WORDS. NAME AT LEAST ONE DISTRICT]**
+> One color per province hides large differences inside it. Khyber Pakhtunkhwa averages 12.7 percent, yet Hangu reaches 37.7 percent while Lakki Marwat has only 1.8 percent. Punjab's 5.6 percent average hides Gujrat at 29.1 percent. The averages are driven by large districts, so they misrepresent smaller, more extreme ones.
 > <!-- Prompts: Look at output/district_gap_from_province.csv. Which districts sit far above or far below their province average? What does one color per province imply about differences inside it? -->
 
 Code: [`code/q3_province_vs_district.py`](code/q3_province_vs_district.py)
@@ -178,7 +178,7 @@ Code: [`code/q3_province_vs_district.py`](code/q3_province_vs_district.py)
 
 **Does a share of zero mean that no household there receives money from abroad? (max 80 words)**
 
-> **[WRITE IN YOUR OWN WORDS]**
+> No. A zero means none of the 89 sampled households in Kech/Turbat reported foreign remittances, not that none exist in the district. With a small sample, a share of a few percent can easily be missed. The 95 percent interval runs from 0.0 to 7.1 percent, so the true share could be several percent. The zero should be read with caution.
 > <!-- Prompts: Difference between "no sampled household reported it" and "no household in the district receives it". What does a sample of 89 households allow you to say? See the interval for Kech/Turbat in Question 5. -->
 
 Code: [`code/q4_focus_district.py`](code/q4_focus_district.py)
@@ -189,7 +189,9 @@ Code: [`code/q4_focus_district.py`](code/q4_focus_district.py)
 
 ### 5.1 Three weaknesses of my Fisher-Jenks map (Chapter 7 checklist)
 
-> **[WRITE THREE WEAKNESSES. AT LEAST ONE MUST CONCERN THE CLASSIFICATION OR THE SAMPLE SIZES]**
+> 1. Classification: Fisher–Jenks class 1 holds 71 districts, including all 43 zeros, so zero and low positive shares look identical.
+2. Sample sizes: the 7 districts with fewer than 50 households are shaded like all the others, so unreliable values look just as certain.
+3. No uncertainty is shown, and small districts are hard to see on a national map.
 > <!-- Prompts: classification (class 1 holds 71 districts including all 43 zeros); sample sizes (7 districts under 50 households look as certain as the rest); a third from the checklist of your choice. Use the checklist's own wording. -->
 
 ### 5.2 Redesigned figure
@@ -206,7 +208,7 @@ Code: [`code/q4_focus_district.py`](code/q4_focus_district.py)
 
 ### 5.3 What the redesign shows, and what it gives up (max 150 words)
 
-> **[WRITE IN YOUR OWN WORDS]**
+> The redesign ranks districts by share and draws a 95 percent interval for each, with the Fisher–Jenks breaks as dashed lines. It shows what the map hides: 116 of 126 intervals cross at least one break, so many class colors are unstable. It also shows that zero is a range, since Kech/Turbat runs from 0.0 to 7.1 percent. This was the most serious weakness because the map presents uncertain estimates as exact. What it gives up is geography: readers can no longer see where districts are or spot regional clusters.
 > <!-- Prompts: What does the map hide that the interval plot shows (uncertainty, the meaning of zero, unstable class assignment)? What does the plot give up (where districts are, the geography)? Why was this the most serious weakness to fix? -->
 
 Code: [`code/q5_redesign.py`](code/q5_redesign.py)
